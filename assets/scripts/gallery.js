@@ -1,48 +1,21 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImage = document.getElementById("lightbox-image");
-    const galleryItems = document.querySelectorAll("#gallery-container img");
+const gallery = document.querySelector(".gallery-grid");
+const preview = document.querySelector(".gallery-dialog");
+const previewImage = preview.querySelector("img");
 
-    galleryItems.forEach(img => {
-        img.addEventListener("click", (e) => {
-            e.stopPropagation();
-            lightboxImage.src = img.src;
-            lightboxImage.alt = img.alt;
-            lightbox.classList.add("active");
-        });
-    });
+gallery.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
-    function closeLightbox() {
-        if (lightbox.classList.contains("active")) {
-            lightbox.classList.remove("active");
-            setTimeout(() => {
-                lightboxImage.src = "";
-                lightboxImage.alt = "";
-            }, 300);
-        }
-    }
-
-    lightbox.addEventListener("click", () => {
-        closeLightbox();
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            closeLightbox();
-        }
-    });
+    event.preventDefault();
+    previewImage.src = link.href;
+    previewImage.alt = link.querySelector("img").alt;
+    preview.showModal();
 });
 
-window.addEventListener("load", () => {
-    document.body.classList.add("loaded");
-    revealGalleryImages();
+preview.addEventListener("click", event => {
+    if (event.target === preview || event.target.closest("button")) preview.close();
 });
 
-
-// // Анимация появления изображений в галерее
-function revealGalleryImages() {
-  const images = document.querySelectorAll(".gallery img");
-  const options = {
-    threshold: 0.1,
-  };
-}
+preview.addEventListener("close", () => {
+    previewImage.removeAttribute("src");
+});

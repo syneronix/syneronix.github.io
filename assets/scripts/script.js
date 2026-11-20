@@ -1,57 +1,32 @@
-const head = document.head;
+(() => {
+    const root = new URL("../../", document.currentScript.src);
+    const localFile = root.protocol === "file:";
+    if (!document.head.querySelector('link[rel="icon"]')) {
+        const icon = document.createElement("link");
+        icon.rel = "icon";
+        icon.href = new URL("favicon.ico", root);
+        document.head.append(icon);
+    }
 
-const favicon = document.createElement("link");
-favicon.rel = "icon";
-favicon.type = "image/x-icon";
-favicon.href = "/favicon.ico"; 
-head.appendChild(favicon);
-
-
-const appleTouchIcon = document.createElement("link");
-appleTouchIcon.rel = "apple-touch-icon";
-appleTouchIcon.sizes = "180x180";
-appleTouchIcon.href = "/apple-touch-icon.png"; 
-head.appendChild(appleTouchIcon);
-
-
-const manifest = document.createElement("link");
-manifest.rel = "manifest";
-manifest.href = "/site.webmanifest"; 
-head.appendChild(manifest);
-
-
-const viewport = document.createElement("meta");
-viewport.name = "viewport";
-viewport.content = "width=device-width, initial-scale=1.0";
-head.appendChild(viewport);
-
-const description = document.createElement("meta");
-description.name = "Syneronix CryptoBook";
-description.content = "Syneronix CryptoBook";
-head.appendChild(description);
-
-const fontLink = document.createElement("link");
-fontLink.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap";
-fontLink.rel = "stylesheet";
-head.appendChild(fontLink);
-
-
-document.addEventListener("DOMContentLoaded", () => {
-    fetch("/parts/header.html") 
-        .then(res => res.text())
-        .then(data => {
-            const header = document.getElementById("header");
-            if (header) header.innerHTML = data;
-        });
-
-    fetch("/parts/footer.html")
-        .then(res => res.text())
-        .then(data => {
-            const footer = document.getElementById("footer");
-            if (footer) footer.innerHTML = data;
-        });
-});
-
-window.addEventListener("load", () => {
-    document.body.classList.add("loaded");
-});
+    document.addEventListener("DOMContentLoaded", () => {
+        const projects = [
+            ["Syneronix", ""],
+            ["AutoLog", "autolog/"],
+            ["CryptoBook", "cryptobook/"],
+        ];
+        const currentPath = location.pathname.replace(/\/index\.html$/, "/").replace(/\/$/, "");
+        document.getElementById("header").innerHTML = `
+            <header class="site-header">
+                <nav class="site-nav" aria-label="Main navigation">
+                    ${projects.map(([name, path]) => {
+                        const url = new URL(path + (localFile ? "index.html" : ""), root);
+                        const route = new URL(path, root).pathname.replace(/\/$/, "");
+                        const current = currentPath === route ? ' aria-current="page"' : "";
+                        return `<a href="${url.href}"${current}>${name}</a>`;
+                    }).join("")}
+                </nav>
+            </header>`;
+        document.getElementById("footer").innerHTML = `
+            <footer class="site-footer"><p>&copy; 2025 Syneronix. All rights reserved.</p></footer>`;
+    });
+})();

@@ -9,8 +9,8 @@ class MediaCard extends HTMLElement {
                     align-items: flex-start;
                     gap: 20px;
                     padding: 20px;
-                    background-color: #000000ff; 
-                    color: white;
+                    background-color: var(--surface-color);
+                    color: var(--text-color);
                     border-radius: 8px;
                     max-width: 900px;
                     margin-bottom: 30px;
@@ -30,16 +30,24 @@ class MediaCard extends HTMLElement {
                 .image-description {
                     margin-top: 10px;
                     font-size: 0.85em;
-                    color: #ccc;
+                    color: var(--muted-color);
                     text-align: center;
                 }
                 .text-column {
                     flex-grow: 1;
                     line-height: 1.6;
                 }
+                @media (max-width: 600px) {
+                    .card-layout {
+                        flex-direction: column;
+                    }
+                    .image-column {
+                        max-width: 100%;
+                    }
+                }
                 .text-column h3 {
                     margin-top: 0;
-                    color: #EEB82E;
+                    color: var(--yellow_main);
                 }
             </style>
             
@@ -79,12 +87,12 @@ class PrivacySectionCard extends HTMLElement {
                     max-width: 900px;
                     margin: 10px auto; 
                     padding: 30px;
-                    color: #e0e0e0; /* Светлый текст */
-                    background-color: #1a1a1a; /* Темный фон */
+                    color: var(--text-color);
+                    background-color: var(--surface-color);
                     border-radius: 8px;
                     line-height: 1.3;
                     font-family: Arial, sans-serif;
-                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); 
+                    box-shadow: var(--surface-shadow);
                 }
                 
                 /* Главный заголовок (для первой карточки) */
@@ -99,17 +107,17 @@ class PrivacySectionCard extends HTMLElement {
 
                 /* Заголовки разделов (h2) */
                 ::slotted(h2) {
-                    color: #EEB82E; /* Акцентный цвет */
+                    color: var(--yellow_main); /* Акцентный цвет */
                     margin-bottom: 5px;
                     padding-bottom: 5px;
-                    border-bottom: 1px solid #333;
+                    border-bottom: 1px solid var(--border-color);
                     font-size: 1.6em;
                     display: block; 
                 }
 
                 /* Подразделы (h3) */
                 ::slotted(h3) {
-                    color: #EEB82E; 
+                    color: var(--yellow_main);
                     margin-top: 5px;
                     margin-bottom: 5px;
                     font-size: 1.2em;
@@ -128,7 +136,7 @@ class PrivacySectionCard extends HTMLElement {
                 ::slotted(a:visited),
                 ::slotted(a:hover),
                 ::slotted(a:active) {
-                    color: #EEB82E !important; 
+                    color: var(--yellow_main) !important;
                     text-decoration: none;
                 }
 

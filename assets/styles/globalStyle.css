@@ -1,81 +1,95 @@
 :root {
-  --bg-color: #000000;
-  --text-color: #e0e0e0;
-  --nav-bg: #1a1a1a;
-  --footer-bg: #1e1e1e;
-  --yellow_main: #EEB82E;
-  --gray_main: #e3e5f1;
+  color-scheme: light dark;
+  --bg-color: #f7f7fa;
+  --text-color: #20212a;
+  --surface-color: #fff;
+  --nav-bg: #fff;
+  --footer-bg: #eeeef4;
+  --muted-color: #595967;
+  --border-color: #d7d7e0;
+  --yellow_main: #795406;
+  --surface-shadow: 0 4px 15px rgb(32 33 42 / 8%);
 }
 
-/* 1. Сброс базовых стилей */
-html,
-body {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  scroll-behavior: smooth;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #111114;
+    --text-color: #eeeef2;
+    --surface-color: #1c1c21;
+    --nav-bg: #1c1c21;
+    --footer-bg: #1c1c21;
+    --muted-color: #bcbcc8;
+    --border-color: #41414c;
+    --yellow_main: #eeb82e;
+    --surface-shadow: 0 4px 15px rgb(0 0 0 / 25%);
+  }
 }
 
 body {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
-  font-family: 'Inter', sans-serif;
-
+  margin: 0;
+  font-family: Inter, sans-serif;
   background-color: var(--bg-color);
   color: var(--text-color);
-  opacity: 0;
-  transition: opacity 0.6s ease;
-/*select disabled*/
-  /* -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none; */
 }
 
-body.loaded {
-  opacity: 1;
+a {
+  color: var(--yellow_main);
 }
 
-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
+.site-header {
   background-color: var(--nav-bg);
-  color: var(--text-color);
-  height: 65px;
-  padding: 0 20px;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
+  border-bottom: 1px solid var(--border-color);
 }
 
-
-header #nav_top_id ul {
-  list-style: none;
-  padding: 20px;
-  margin: 0;
+.site-nav {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 8px 20px;
 }
 
-header #nav_top_id ul li a {
+.site-nav a {
+  display: block;
+  padding: 10px 0;
   color: var(--text-color);
   text-decoration: none;
-  font-size: 1em;
-  transition: color 0.3s;
 }
 
-header #nav_top_id ul li a:hover {
-  color: var(--text-color);
+.site-nav a:first-child {
+  margin-right: auto;
+  font-weight: 700;
 }
 
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--yellow_main);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
 
 main {
-  padding-top: 65px;
-  padding-bottom: 90px;
-  padding-left: 20px;
-  padding-right: 20px;
+  box-sizing: border-box;
+  flex: 1;
+  padding: 36px 20px 48px;
+}
+
+.project-page {
+  width: 100%;
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 20px;
+  margin-bottom: 24px;
 }
 
 h1 {
@@ -85,32 +99,9 @@ h1 {
 }
 
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 15px;
-}
-
 .optionListItem {
   color: var(--yellow_main);
   font-weight: bold;
-}
-
-.gallery img {
-  width: 100%;
-  height: auto;
-  cursor: pointer;
-  border-radius: 8px;
-  transition: transform 0.3s ease;
-}
-
-.gallery img:hover {
-  transform: scale(1.05);
-}
-
-.gallery img.visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .center-horizontal {
@@ -119,36 +110,8 @@ h1 {
   justify-content: center;
 }
 
-.lightbox {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.9);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.lightbox.active {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.lightbox img {
-  max-width: 90%;
-  max-height: 90%;
-  border-radius: 10px;
-}
-
 /* Main page */
 .center-page-content {
-  min-height: calc(100vh - 45px - 90px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -156,18 +119,18 @@ h1 {
 
 #crypto-book-details {
   max-width: 1000px;
-  width: 90%;
+  width: 100%;
 }
 
 
 .crypto-card {
   max-width: 900px;
-  background-color: #1a1a1a;
-  color: #f0f0f0;
+  background-color: var(--surface-color);
+  color: var(--text-color);
   padding: 30px;
   margin: 40px auto;
   border-radius: 8px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--surface-shadow);
 
   display: flex;
   align-items: flex-start;
@@ -175,11 +138,11 @@ h1 {
 }
 
 .crypto-card h2 {
-  color: #EEB82E;
+  color: var(--yellow_main);
   font-size: 1.6em;
   margin-top: 0;
   margin-bottom: 15px;
-  border-bottom: 2px solid rgba(238, 184, 46, 0.3);
+  border-bottom: 2px solid var(--border-color);
   padding-bottom: 10px;
 }
 
@@ -201,8 +164,8 @@ h1 {
 .conclusion-style {
   max-width: 900px;
   background-color: transparent;
-  border: 2px solid #EEB82E;
-  color: #f0f0f0;
+  border: 2px solid var(--yellow_main);
+  color: var(--text-color);
   padding: 30px;
   margin: 40px auto;
   border-radius: 8px;
@@ -210,7 +173,7 @@ h1 {
 }
 
 .conclusion-style h2 {
-  color: #EEB82E;
+  color: var(--yellow_main);
   margin-top: 0;
   margin-bottom: 15px;
   border-bottom: none;
@@ -221,12 +184,12 @@ h1 {
 .force-yellow-link:link,
 .force-yellow-link:visited,
 .force-yellow-link:active {
-  color: #EEB82E !important;
+  color: var(--yellow_main) !important;
   text-decoration: none !important;
 }
 
 .force-yellow-link:hover {
-  color: #FFD700 !important;
+  color: var(--yellow_main) !important;
   text-decoration: underline !important;
 }
 
@@ -244,32 +207,19 @@ h1 {
 }
 
 
-/* 5. FOOTER: Фиксация и центрирование */
-#footer_main_id {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  z-index: 100;
-  height: 60px;
-  box-sizing: border-box;
-  text-align: center;
-  padding: 0 15px;
+.site-footer {
+  padding: 16px 20px;
   background-color: var(--footer-bg);
-  color: var(--text-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  text-align: center;
 }
 
-#footer_main_id p {
-  margin-right: 50px;
+.site-footer p {
+  margin: 0;
 }
 
 .page-title {
-    color: var(--yellow_main, #EEB82E);
-    font-size: 2.2rem; 
-    margin-bottom: 25px;
-    font-weight: bold;
+  color: var(--yellow_main);
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  font-weight: bold;
 }
