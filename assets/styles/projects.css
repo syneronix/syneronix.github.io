@@ -138,6 +138,3 @@
     grid-template-rows: auto;
   }
 }
-.project-detail + .project-links {
-  margin-top: 24px;
-}
