@@ -102,33 +102,50 @@ a {
 .apps-menu-links a[aria-current="page"] { background: var(--bg-color); }
 
 .theme-switch {
-  display: flex;
-  gap: 2px;
+  --theme-slot: 32px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, var(--theme-slot));
+  grid-template-rows: var(--theme-slot);
+  place-items: center;
+  flex: none;
   padding: 3px;
   border: 1px solid var(--border-color);
-  border-radius: 30px;
-}
-.theme-switch button {
-  min-height: 34px;
-  padding: 4px clamp(4px, 1vw, 12px);
-  border: 0;
-  border-radius: 30px;
+  border-radius: 999px;
   color: var(--muted-color);
-  background: transparent;
-  font: inherit;
-  font-size: .85rem;
-  font-weight: 650;
+  background: var(--surface-color);
   cursor: pointer;
 }
-.theme-switch button[aria-pressed="true"] {
-  color: var(--nav-accent);
-  background: light-dark(#ece3fb, #34294c);
+.theme-switch:hover { border-color: var(--nav-accent); }
+.theme-switch::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: var(--theme-slot);
+  height: var(--theme-slot);
+  border-radius: 50%;
+  background: light-dark(#e9dcff, #7046ad);
+  transition: transform 180ms ease;
+}
+.theme-switch[aria-checked="true"]::before {
+  transform: translateX(var(--theme-slot));
+}
+.theme-switch svg {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+.theme-switch[aria-checked="false"] svg:first-of-type { color: #5522a0; }
+.theme-switch[aria-checked="true"] svg:last-of-type { color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch::before { transition: none; }
 }
 
 :focus-visible { outline: 2px solid var(--nav-accent); outline-offset: 3px; }
 
-.sr-only,
-.skip-link:not(:focus) {
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -136,13 +153,24 @@ a {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.skip-link:focus {
+.skip-link {
   position: fixed;
   z-index: 99;
-  top: 6px;
-  left: 6px;
-  padding: 10px;
+  inset: 12px auto auto 12px;
+  padding: 10px 16px;
+  border: 1px solid var(--nav-accent);
+  border-radius: 10px;
   background: var(--surface-color);
+  color: var(--text-color);
+  font-weight: 650;
+  text-decoration: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.skip-link:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
 }
 main {
   box-sizing: border-box;

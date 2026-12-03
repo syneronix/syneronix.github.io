@@ -61,10 +61,15 @@
                             ${apps.map(({ name, path }) => renderLink(name, path)).join("")}
                         </div>
                     </details>
-                    <div class="theme-switch" role="group" aria-label="Color theme">
-                        <button type="button" data-choice="light">Light</button>
-                        <button type="button" data-choice="dark">Dark</button>
-                    </div>
+                    <button class="theme-switch" type="button" role="switch" aria-label="Dark mode">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/>
+                        </svg>
+                    </button>
                 </nav>
             </header>`;
 
@@ -88,21 +93,24 @@
         });
 
         const preference = matchMedia("(prefers-color-scheme: dark)");
-        const buttons = document.querySelectorAll(".theme-switch button");
-        function updateThemeButtons() {
-            const active = page.dataset.theme || (preference.matches ? "dark" : "light");
-            buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.choice === active)));
+        const themeSwitch = document.querySelector(".theme-switch");
+        function isDarkMode() {
+            return page.dataset.theme ? page.dataset.theme === "dark" : preference.matches;
         }
-        buttons.forEach(button => button.addEventListener("click", () => {
-            page.dataset.theme = button.dataset.choice;
-            updateThemeButtons();
+        function updateThemeSwitch() {
+            themeSwitch.setAttribute("aria-checked", String(isDarkMode()));
+            themeSwitch.title = isDarkMode() ? "Switch to light mode" : "Switch to dark mode";
+        }
+        themeSwitch.addEventListener("click", () => {
+            page.dataset.theme = isDarkMode() ? "light" : "dark";
+            updateThemeSwitch();
             try {
                 localStorage.setItem(themeKey, page.dataset.theme);
             } catch {
                 // Storage may be disabled in the browser.
             }
-        }));
-        preference.addEventListener("change", updateThemeButtons);
-        updateThemeButtons();
+        });
+        preference.addEventListener("change", updateThemeSwitch);
+        updateThemeSwitch();
     });
 })();
