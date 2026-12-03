@@ -1,0 +1,13 @@
+{%- assign extensions = '.png,.jpg,.jpeg,.webp,.gif,.avif' | split: ',' -%}
+{%- assign screenshots = site.static_files | sort_natural: 'name' -%}
+{%- assign separator = '' -%}
+[
+{%- for file in screenshots -%}
+    {%- assign directory = file.path | slice: 0, include.folder.size -%}
+    {%- assign extension = file.extname | downcase -%}
+    {%- if directory == include.folder and extensions contains extension -%}
+        {{- separator -}}{{- file.path | remove_first: include.folder | jsonify -}}
+        {%- assign separator = ',' -%}
+    {%- endif -%}
+{%- endfor -%}
+]

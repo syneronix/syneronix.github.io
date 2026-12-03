@@ -1,33 +1,47 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CryptoBook Gallery | Syneronix</title>
+    <meta name="description" content="CryptoBook screenshots and full-size previews.">
+    <script src="../../assets/scripts/script.js"></script>
     <link rel="stylesheet" href="../../assets/styles/globalStyle.css">
+    <link rel="stylesheet" href="../../assets/styles/projects.css">
     <link rel="stylesheet" href="../../assets/styles/gallery.css">
-    <script defer src="../../assets/scripts/script.js"></script>
     <script defer src="../../assets/scripts/gallery.js"></script>
+    <link rel="manifest" href="../../site.webmanifest">
+    <link rel="apple-touch-icon" href="../../assets/brand/syneronix-touch-icon.png">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div id="header"></div>
-    <main class="project-page gallery-page">
-        <h1>CryptoBook gallery</h1>
-        <div class="gallery-grid">
-            <!-- Add one linked image per screenshot. Keep the files in images/. -->
-            <a href="images/coin%20add.png"><img src="images/coin%20add.png" alt="Coin add" loading="lazy"></a>
-            <a href="images/coin%20details%20full.png"><img src="images/coin%20details%20full.png" alt="Coin details full" loading="lazy"></a>
-            <a href="images/coin%20details.png"><img src="images/coin%20details.png" alt="Coin details" loading="lazy"></a>
-            <a href="images/coin%20found.png"><img src="images/coin%20found.png" alt="Coin found" loading="lazy"></a>
-            <a href="images/coin%20list%20full.png"><img src="images/coin%20list%20full.png" alt="Coin list full" loading="lazy"></a>
-            <a href="images/transaction%20add.png"><img src="images/transaction%20add.png" alt="Transaction add" loading="lazy"></a>
-            <a href="images/transaction%20sell.png"><img src="images/transaction%20sell.png" alt="Transaction sell" loading="lazy"></a>
-            <a href="images/transactions.png"><img src="images/transactions.png" alt="Transactions" loading="lazy"></a>
-        </div>
-        <p class="gallery-empty">No screenshots yet.</p>
+    <main id="main" class="project-page cryptobook-accent gallery-page">
+        <p class="breadcrumb"><a href="../../index.html">Apps</a> <span aria-hidden="true">/</span> <span>CryptoBook</span></p>
+        <header class="app-hero">
+            <img class="app-icon" src="../../icons/crypto_book.png" alt="" width="160" height="160">
+            <div class="app-heading">
+                <h1>CryptoBook<span class="sr-only"> gallery</span></h1>
+                <p>Track holdings, live prices and transactions.</p>
+            </div>
+            <a class="store-link" href="https://play.google.com/store/apps/details?id=com.syneronix.cryptobook" target="_blank" rel="noopener noreferrer">
+                    <img src="../../icons/google.png" alt="Get it on Google Play" width="160" height="48">
+                </a>
+        </header>
+        <nav class="app-tabs" aria-label="CryptoBook pages">
+            <a href="../index.html">Overview</a>
+            <a href="index.html" aria-current="page">Gallery</a>
+        </nav>
+        <div class="gallery-grid" aria-busy="true"></div>
+        <p class="gallery-empty" role="status">Loading screenshots&hellip;</p>
         <dialog class="gallery-dialog" aria-label="Screenshot preview">
-            <button type="button" autofocus aria-label="Close preview">×</button>
+            <button type="button" class="gallery-close" autofocus aria-label="Close preview">&times;</button>
             <img alt="">
+            <div class="gallery-controls">
+                <button type="button" data-step="-1" aria-label="Previous screenshot">&larr;</button>
+                <p aria-live="polite"></p>
+                <button type="button" data-step="1" aria-label="Next screenshot">&rarr;</button>
+            </div>
         </dialog>
     </main>
     <div id="footer"></div>

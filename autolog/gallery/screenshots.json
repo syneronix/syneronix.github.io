@@ -1,0 +1,4 @@
+---
+layout: null
+---
+{% include gallery.html folder="/autolog/gallery/images/" %}

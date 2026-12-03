@@ -4,23 +4,47 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AutoLog | Syneronix</title>
+    <meta name="description" content="Vehicle maintenance, fuel and service history.">
+    <script src="../assets/scripts/script.js"></script>
     <link rel="stylesheet" href="../assets/styles/globalStyle.css">
     <link rel="stylesheet" href="../assets/styles/projects.css">
-    <script defer src="../assets/scripts/script.js"></script>
+    <link rel="apple-touch-icon" href="../assets/brand/syneronix-touch-icon.png">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div id="header"></div>
-    <main class="project-page">
-        <article class="project-card project-detail">
-            <div class="project-art autolog-art" aria-hidden="true">
-                <span>Auto<span>Log</span></span>
-            </div>
-            <div class="project-copy">
+    <main id="main" class="project-page autolog-accent">
+        <p class="breadcrumb"><a href="../index.html">Apps</a> <span aria-hidden="true">/</span> <span>AutoLog</span></p>
+        <header class="app-hero app-hero-wide">
+            <img class="app-icon" src="../icons/autolog.png" alt="" width="160" height="160">
+            <div class="app-heading">
                 <h1>AutoLog</h1>
-                <p>AutoLog is a vehicle journal for recording car expenses and keeping track of maintenance. Keep service notes and a history of work on your car in one place.</p>
-                <a class="project-action" href="gallery/index.html">View AutoLog gallery <span aria-hidden="true">↗</span></a>
+                <p>Your vehicle history in one place.</p>
+                <a class="project-action" href="gallery/index.html">View gallery <span aria-hidden="true">&rarr;</span></a>
             </div>
-        </article>
+            <div class="project-art autolog-art"></div>
+        </header>
+        <nav class="app-tabs" aria-label="AutoLog pages">
+            <a href="index.html" aria-current="page">Overview</a>
+            <a href="gallery/index.html">Gallery</a>
+        </nav>
+        <section class="feature-grid" aria-label="AutoLog features">
+            <article class="feature-card">
+                <img src="../assets/brand/fuel.svg" width="40" height="40" alt="">
+                <h2>Fuel & expenses</h2>
+                <p>Record refuels and related costs to keep your vehicle expenses organized.</p>
+            </article>
+            <article class="feature-card">
+                <img src="../assets/brand/maintenance.svg" width="40" height="40" alt="">
+                <h2>Maintenance</h2>
+                <p>Log maintenance work and keep a clear service history for your vehicle.</p>
+            </article>
+            <article class="feature-card">
+                <img src="../assets/brand/inspection.svg" width="40" height="40" alt="">
+                <h2>Inspections & reminders</h2>
+                <p>Track inspection dates and stay on top of upcoming checks.</p>
+            </article>
+        </section>
     </main>
     <div id="footer"></div>
 </body>

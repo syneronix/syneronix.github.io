@@ -4,23 +4,40 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AutoLog Gallery | Syneronix</title>
+    <meta name="description" content="AutoLog screenshots and full-size previews.">
+    <script src="../../assets/scripts/script.js"></script>
     <link rel="stylesheet" href="../../assets/styles/globalStyle.css">
+    <link rel="stylesheet" href="../../assets/styles/projects.css">
     <link rel="stylesheet" href="../../assets/styles/gallery.css">
-    <script defer src="../../assets/scripts/script.js"></script>
     <script defer src="../../assets/scripts/gallery.js"></script>
+    <link rel="apple-touch-icon" href="../../assets/brand/syneronix-touch-icon.png">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div id="header"></div>
-    <main class="project-page gallery-page">
-        <h1>AutoLog gallery</h1>
-        <div class="gallery-grid">
-            <!-- Add one linked image per screenshot. Keep the files in images/. -->
-
-        </div>
-        <p class="gallery-empty">No screenshots yet.</p>
+    <main id="main" class="project-page autolog-accent gallery-page">
+        <p class="breadcrumb"><a href="../../index.html">Apps</a> <span aria-hidden="true">/</span> <span>AutoLog</span></p>
+        <header class="app-hero">
+            <img class="app-icon" src="../../icons/autolog.png" alt="" width="160" height="160">
+            <div class="app-heading">
+                <h1>AutoLog<span class="sr-only"> gallery</span></h1>
+                <p>Your vehicle history in one place.</p>
+            </div>
+        </header>
+        <nav class="app-tabs" aria-label="AutoLog pages">
+            <a href="../index.html">Overview</a>
+            <a href="index.html" aria-current="page">Gallery</a>
+        </nav>
+        <div class="gallery-grid" aria-busy="true"></div>
+        <p class="gallery-empty" role="status">Loading screenshots&hellip;</p>
         <dialog class="gallery-dialog" aria-label="Screenshot preview">
-            <button type="button" autofocus aria-label="Close preview">×</button>
+            <button type="button" class="gallery-close" autofocus aria-label="Close preview">&times;</button>
             <img alt="">
+            <div class="gallery-controls">
+                <button type="button" data-step="-1" aria-label="Previous screenshot">&larr;</button>
+                <p aria-live="polite"></p>
+                <button type="button" data-step="1" aria-label="Next screenshot">&rarr;</button>
+            </div>
         </dialog>
     </main>
     <div id="footer"></div>

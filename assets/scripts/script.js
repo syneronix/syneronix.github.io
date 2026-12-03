@@ -1,22 +1,12 @@
 (() => {
     const root = new URL("../../", document.currentScript.src);
-    const localFile = root.protocol === "file:";
-    const pagePath = ({ pathname }) => pathname.replace(/\/index\.html$/, "/").replace(/\/$/, "");
-    const currentPath = pagePath(location);
-    const isHome = currentPath === pagePath(root);
+    const normalize = ({ pathname }) => pathname.replace(/\/index\.html$/, "/").replace(/\/$/, "");
+    const currentPath = normalize(location);
+    const fileMode = root.protocol === "file:";
+    const siteIcon = new URL("assets/brand/syneronix-touch-icon.png", root).href;
     const themeKey = "syneronix-theme";
-    const systemTheme = isHome ? matchMedia("(prefers-color-scheme: dark)") : null;
+    const themes = ["light", "dark"];
     const page = document.documentElement;
-
-    if (isHome) {
-        try {
-            const savedTheme = localStorage.getItem(themeKey);
-            if (savedTheme === "light" || savedTheme === "dark") page.dataset.theme = savedTheme;
-        } catch {
-            // The theme still works for this page when storage is unavailable.
-        }
-    }
-
     if (!document.head.querySelector('link[rel="icon"]')) {
         const icon = document.createElement("link");
         icon.rel = "icon";
@@ -24,79 +14,95 @@
         document.head.append(icon);
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-        const mainLinks = [
-            ["Home", ""],
-            ["AutoLog", "autolog/"],
-            ["CryptoBook", "cryptobook/"],
-        ];
-        const appMenus = [
-            {
-                name: "AutoLog",
-                links: [
-                    ["Home", "autolog/"],
-                    ["Gallery", "autolog/gallery/"],
-                    ["Privacy Policy", "autolog/privacy-policy.html"],
-                    ["Terms and Conditions", "autolog/terms-and-conditions.html"],
-                    ["User Data Deletion Policy", "autolog/user-data-deletion-policy.html"],
-                ],
-            },
-            {
-                name: "CryptoBook",
-                links: [
-                    ["Home", "cryptobook/"],
-                    ["Gallery", "cryptobook/gallery/"],
-                    ["Privacy Policy", "pages/privacy/privacy.html"],
-                    ["Terms and Conditions", "pages/terms/terms.html"],
-                    ["User Data Deletion Policy", "pages/account/user-data-deletion-policy.html"],
-                ],
-            },
-        ];
-        const app = appMenus.find(({ links }) =>
-            links.some(([, path]) => pagePath(new URL(path, root)) === currentPath)
-        );
-        const links = app ? app.links : mainLinks;
-        const renderLink = ([name, path], atEnd = false) => {
-            const url = new URL(path, root);
-            const current = pagePath(url) === currentPath ? ' aria-current="page"' : "";
-            const alignment = atEnd ? ' class="site-nav-end"' : "";
-            if (localFile && url.pathname.endsWith("/")) url.pathname += "index.html";
-            return `<a href="${url.href}"${current}${alignment}>${name}</a>`;
-        };
+    try {
+        const savedTheme = localStorage.getItem(themeKey);
+        if (themes.includes(savedTheme)) page.dataset.theme = savedTheme;
+    } catch {
+        // The current page can still switch themes.
+    }
 
+    const apps = [
+        {
+            name: "AutoLog",
+            path: "autolog/",
+            policies: ["autolog/privacy-policy.html", "autolog/terms-and-conditions.html",
+                "autolog/user-data-deletion-policy.html"],
+        },
+        {
+            name: "CryptoBook",
+            path: "cryptobook/",
+            policies: ["pages/privacy/privacy.html", "pages/terms/terms.html",
+                "pages/account/user-data-deletion-policy.html"],
+        },
+    ];
+    const labels = ["Privacy Policy", "Terms and Conditions", "User Data Deletion Policy"];
+    const app = apps.find(({ path, policies }) => [path, path + "gallery/", ...policies]
+        .some(route => normalize(new URL(route, root)) === currentPath));
+
+    function renderLink(label, path, className = "") {
+        const url = new URL(path, root);
+        const current = normalize(url) === currentPath ? ' aria-current="page"' : "";
+        if (fileMode && url.pathname.endsWith("/")) url.pathname += "index.html";
+        return `<a href="${url.href}" class="${className}"${current}>${label}</a>`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        if (app) document.body.dataset.app = app.path.slice(0, -1);
+
+        const brand = renderLink(`<img src="${siteIcon}" alt="" width="34" height="34"> Syneronix`, "", "site-brand");
         document.getElementById("header").innerHTML = `
             <header class="site-header">
-                <nav class="site-nav" aria-label="${app ? app.name : "Syneronix"} navigation">
-                    ${links.map(link => renderLink(link)).join("")}
-                    ${app ? renderLink(["Syneronix", ""], true) : ""}
-                    ${isHome ? '<button type="button" class="site-nav-end theme-toggle"></button>' : ""}
+                <nav class="site-nav" aria-label="Site navigation">
+                    ${brand}
+                    <details class="apps-menu">
+                        <summary>Apps</summary>
+                        <div class="apps-menu-links">
+                            ${renderLink("All apps", "")}
+                            ${apps.map(({ name, path }) => renderLink(name, path)).join("")}
+                        </div>
+                    </details>
+                    <div class="theme-switch" role="group" aria-label="Color theme">
+                        <button type="button" data-choice="light">Light</button>
+                        <button type="button" data-choice="dark">Dark</button>
+                    </div>
                 </nav>
             </header>`;
 
-        if (isHome) {
-            const button = document.querySelector(".theme-toggle");
-            const nextTheme = () => {
-                const isDark = page.dataset.theme ? page.dataset.theme === "dark" : systemTheme.matches;
-                return isDark ? "light" : "dark";
-            };
-            const updateButton = () => {
-                button.textContent = nextTheme() === "dark" ? "Dark mode" : "Light mode";
-            };
-            button.addEventListener("click", () => {
-                const theme = nextTheme();
-                page.dataset.theme = theme;
-                updateButton();
-                try {
-                    localStorage.setItem(themeKey, theme);
-                } catch {
-                    // Keep the current page theme when storage is unavailable.
-                }
-            });
-            systemTheme.addEventListener("change", updateButton);
-            updateButton();
-        }
-
         document.getElementById("footer").innerHTML = `
-            <footer class="site-footer"><p>&copy; 2025 Syneronix. All rights reserved.</p></footer>`;
+            <footer class="site-footer">
+                ${brand}
+                ${app ? `<nav aria-label="${app.name} policies">
+                    ${app.policies.map((path, i) => renderLink(labels[i], path)).join("")}
+                </nav>` : ""}
+            </footer>`;
+
+        const menu = document.querySelector(".apps-menu");
+        document.addEventListener("click", event => {
+            if (!menu.contains(event.target)) menu.open = false;
+        });
+        menu.addEventListener("keydown", event => {
+            if (event.key === "Escape" && menu.open) {
+                menu.open = false;
+                menu.querySelector("summary").focus();
+            }
+        });
+
+        const preference = matchMedia("(prefers-color-scheme: dark)");
+        const buttons = document.querySelectorAll(".theme-switch button");
+        function updateThemeButtons() {
+            const active = page.dataset.theme || (preference.matches ? "dark" : "light");
+            buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.choice === active)));
+        }
+        buttons.forEach(button => button.addEventListener("click", () => {
+            page.dataset.theme = button.dataset.choice;
+            updateThemeButtons();
+            try {
+                localStorage.setItem(themeKey, page.dataset.theme);
+            } catch {
+                // Storage may be disabled in the browser.
+            }
+        }));
+        preference.addEventListener("change", updateThemeButtons);
+        updateThemeButtons();
     });
 })();
