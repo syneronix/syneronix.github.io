@@ -6,10 +6,11 @@
     <title>CryptoBook | Syneronix</title>
     <meta name="description" content="Crypto holdings, live prices and transactions.">
     <script src="../assets/scripts/script.js?v=3"></script>
-    <link rel="stylesheet" href="../assets/styles/globalStyle.css?v=3">
-    <link rel="stylesheet" href="../assets/styles/projects.css">
+    <link rel="stylesheet" href="../assets/styles/globalStyle.css?v=4">
+    <link rel="stylesheet" href="../assets/styles/projects.css?v=5">
     <link rel="manifest" href="../site.webmanifest">
     <link rel="apple-touch-icon" href="../assets/brand/syneronix-touch-icon.png">
+    <script defer src="../assets/scripts/features.js?v=1"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -27,24 +28,60 @@
                 </a>
         </header>
         <nav class="app-tabs" aria-label="CryptoBook pages">
-            <a href="index.html" aria-current="page">Overview</a>
+            <a href="index.html" aria-current="page">Overview<span class="app-tab-indicator" aria-hidden="true"></span></a>
             <a href="gallery/index.html">Gallery</a>
         </nav>
         <section class="feature-grid" aria-label="CryptoBook features">
             <article class="feature-card">
-                <img src="../icons/asset_analys.png" width="48" height="48" alt="">
-                <h2>Portfolio & prices</h2>
-                <p>Track your crypto holdings, monitor live prices and follow changes with charts.</p>
+                <button class="feature-toggle" type="button" aria-expanded="false"
+                    aria-controls="portfolio-prices" aria-label="Portfolio &amp; prices details" hidden></button>
+                <div class="feature-card-faces">
+                    <div class="feature-face feature-summary">
+                        <img src="../icons/asset_analys.png" width="48" height="48" alt="">
+                        <h2>Portfolio &amp; prices</h2>
+                        <p>Track your crypto holdings, monitor live prices and follow changes with charts.</p>
+                        <span class="feature-hint" aria-hidden="true">View details</span>
+                    </div>
+                    <div class="feature-face feature-details" id="portfolio-prices">
+                        <h2>Portfolio &amp; prices</h2>
+                        <p>Add the coins you hold and follow live prices alongside your portfolio. Open an asset’s chart to see how its price has changed over time.</p>
+                        <span class="feature-hint" aria-hidden="true">Back to summary</span>
+                    </div>
+                </div>
             </article>
             <article class="feature-card">
-                <img src="../icons/transaction.png" width="48" height="48" alt="">
-                <h2>Transactions</h2>
-                <p>Record purchases, sales, exchanges and transfers with their dates and amounts.</p>
+                <button class="feature-toggle" type="button" aria-expanded="false"
+                    aria-controls="transactions" aria-label="Transactions details" hidden></button>
+                <div class="feature-card-faces">
+                    <div class="feature-face feature-summary">
+                        <img src="../icons/transaction.png" width="48" height="48" alt="">
+                        <h2>Transactions</h2>
+                        <p>Record purchases, sales, exchanges and transfers with their dates and amounts.</p>
+                        <span class="feature-hint" aria-hidden="true">View details</span>
+                    </div>
+                    <div class="feature-face feature-details" id="transactions">
+                        <h2>Transactions</h2>
+                        <p>Keep a dated record of what you bought, sold, exchanged or transferred. Revisit individual entries to check amounts and review your trading history.</p>
+                        <span class="feature-hint" aria-hidden="true">Back to summary</span>
+                    </div>
+                </div>
             </article>
             <article class="feature-card">
-                <img src="../icons/house_hold.png" width="48" height="48" alt="">
-                <h2>Budget tracking</h2>
-                <p>Keep income and expenses alongside your transaction history.</p>
+                <button class="feature-toggle" type="button" aria-expanded="false"
+                    aria-controls="budget-tracking" aria-label="Budget tracking details" hidden></button>
+                <div class="feature-card-faces">
+                    <div class="feature-face feature-summary">
+                        <img src="../icons/house_hold.png" width="48" height="48" alt="">
+                        <h2>Budget tracking</h2>
+                        <p>Keep income and expenses alongside your transaction history.</p>
+                        <span class="feature-hint" aria-hidden="true">View details</span>
+                    </div>
+                    <div class="feature-face feature-details" id="budget-tracking">
+                        <h2>Budget tracking</h2>
+                        <p>Log income and everyday expenses in the same app as your crypto activity. Review past entries to see where your money went over time.</p>
+                        <span class="feature-hint" aria-hidden="true">Back to summary</span>
+                    </div>
+                </div>
             </article>
         </section>
     </main>

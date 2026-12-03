@@ -6,6 +6,8 @@ const links = [...gallery.querySelectorAll("a")];
 const stepButtons = [...preview.querySelectorAll("[data-step]")];
 let active = 0;
 let trigger;
+let imageFade;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function showScreenshot(index) {
     active = (index + links.length) % links.length;
@@ -16,6 +18,16 @@ function showScreenshot(index) {
     previewImage.alt = title;
     caption.textContent = `${title} · ${active + 1} / ${links.length}`;
 }
+
+previewImage.addEventListener("load", () => {
+    imageFade?.cancel();
+    if (preview.open && !reducedMotion.matches) {
+        imageFade = previewImage.animate?.([{ opacity: .35 }, { opacity: 1 }], {
+            duration: 150,
+            easing: "ease-out",
+        });
+    }
+});
 
 gallery.addEventListener("click", event => {
     const link = event.target.closest("a");
@@ -42,6 +54,7 @@ preview.addEventListener("click", event => {
 });
 
 preview.addEventListener("close", () => {
+    imageFade?.cancel();
     previewImage.removeAttribute("src");
     trigger?.focus();
 });

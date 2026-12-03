@@ -49,8 +49,7 @@
     gap: clamp(16px, 2vw, 26px);
 }
 
-.project-card,
-.feature-card {
+.project-card {
     border: 1px solid var(--border-color);
     border-radius: 22px;
     background: var(--surface-color);
@@ -75,7 +74,7 @@
 .cryptobook-art { background-color: #123b3b; background-image: var(--cryptobook-cover); }
 
 .project-copy,
-.feature-card {
+.feature-face {
     padding: clamp(20px, 2.8vw, 38px);
 }
 
@@ -113,6 +112,36 @@
 }
 
 .project-action:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+
+    ::view-transition-group(*) { animation-duration: 200ms; }
+
+    .project-card {
+        transition: background-color 180ms ease, border-color 180ms ease,
+            transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .project-action span { transition: transform 180ms ease; }
+    .project-action:active span,
+    .project-action:focus-visible span { transform: translateX(4px); }
+}
+
+.project-card:focus-within,
+.project-card:active { border-color: var(--app-accent); }
+
+@media (hover: hover) {
+    .project-card:hover {
+        border-color: var(--app-accent);
+        box-shadow: var(--surface-shadow);
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project-card:hover { transform: translateY(-4px); }
+    .project-card:hover .project-action span { transform: translateX(4px); }
+}
 
 .breadcrumb {
     display: flex;
@@ -161,6 +190,7 @@
 }
 
 .app-tabs a {
+    position: relative;
     padding: 14px 18px;
     border-bottom: 3px solid transparent;
     color: var(--muted-color);
@@ -175,10 +205,102 @@
     color: var(--app-accent);
 }
 
+.app-tabs [aria-current="page"] { border-color: transparent; }
+
+.app-tab-indicator {
+    position: absolute;
+    inset: auto 0 -3px;
+    height: 3px;
+    background: var(--app-accent);
+    view-transition-name: app-tab-indicator;
+}
+
 .feature-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     gap: 16px;
+}
+
+.feature-card { min-width: 0; }
+
+.feature-face {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 1px solid var(--feature-border, var(--border-color));
+    border-radius: 22px;
+    background: var(--surface-color);
+    overflow-wrap: anywhere;
+}
+
+.feature-details {
+    background: color-mix(in srgb, var(--surface-color) 94%, var(--app-accent));
+}
+
+.feature-interactive {
+    position: relative;
+    perspective: 1100px;
+}
+
+.feature-interactive .feature-card-faces {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.feature-interactive .feature-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+}
+
+.feature-interactive .feature-details { transform: rotateY(180deg); }
+.feature-card:has(.feature-toggle[aria-expanded="true"]) .feature-card-faces {
+    transform: rotateY(180deg);
+}
+
+.feature-toggle {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 22px;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.feature-card:focus-within,
+.feature-card:has(.feature-toggle:active),
+.feature-card:has(.feature-toggle[aria-expanded="true"]) {
+    --feature-border: var(--app-accent);
+}
+
+.feature-hint {
+    display: none;
+    padding-top: 16px;
+    margin-top: auto;
+    color: var(--app-accent);
+    font-weight: 680;
+    font-size: .9rem;
+}
+
+.feature-interactive .feature-hint { display: block; }
+
+@media (hover: hover) {
+    .feature-interactive:hover { --feature-border: var(--app-accent); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .feature-interactive { transition: transform 180ms ease; }
+    .feature-card-faces { transition: transform 440ms cubic-bezier(.25, .65, .25, 1); }
+    .feature-face { transition: border-color 180ms ease, background-color 180ms ease; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .feature-interactive:hover { transform: translateY(-4px); }
 }
 
 .feature-card img { object-fit: contain; margin-bottom: 12px; }

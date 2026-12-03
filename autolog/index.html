@@ -6,9 +6,10 @@
     <title>AutoLog | Syneronix</title>
     <meta name="description" content="Vehicle maintenance, fuel and service history.">
     <script src="../assets/scripts/script.js?v=3"></script>
-    <link rel="stylesheet" href="../assets/styles/globalStyle.css?v=3">
-    <link rel="stylesheet" href="../assets/styles/projects.css">
+    <link rel="stylesheet" href="../assets/styles/globalStyle.css?v=4">
+    <link rel="stylesheet" href="../assets/styles/projects.css?v=5">
     <link rel="apple-touch-icon" href="../assets/brand/syneronix-touch-icon.png">
+    <script defer src="../assets/scripts/features.js?v=1"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -25,24 +26,60 @@
             <div class="project-art autolog-art"></div>
         </header>
         <nav class="app-tabs" aria-label="AutoLog pages">
-            <a href="index.html" aria-current="page">Overview</a>
+            <a href="index.html" aria-current="page">Overview<span class="app-tab-indicator" aria-hidden="true"></span></a>
             <a href="gallery/index.html">Gallery</a>
         </nav>
         <section class="feature-grid" aria-label="AutoLog features">
             <article class="feature-card">
-                <img src="../assets/brand/fuel.svg" width="40" height="40" alt="">
-                <h2>Fuel & expenses</h2>
-                <p>Record refuels and related costs to keep your vehicle expenses organized.</p>
+                <button class="feature-toggle" type="button" aria-expanded="false"
+                    aria-controls="fuel-expenses" aria-label="Fuel &amp; expenses details" hidden></button>
+                <div class="feature-card-faces">
+                    <div class="feature-face feature-summary">
+                        <img src="../assets/brand/fuel.svg" width="40" height="40" alt="">
+                        <h2>Fuel &amp; expenses</h2>
+                        <p>Record refuels and related costs to keep your vehicle expenses organized.</p>
+                        <span class="feature-hint" aria-hidden="true">View details</span>
+                    </div>
+                    <div class="feature-face feature-details" id="fuel-expenses">
+                        <h2>Fuel &amp; expenses</h2>
+                        <p>Keep a separate fuel and expense history for each vehicle. Record the date, mileage, amount of fuel and total cost, then review your monthly spending.</p>
+                        <span class="feature-hint" aria-hidden="true">Back to summary</span>
+                    </div>
+                </div>
             </article>
             <article class="feature-card">
-                <img src="../assets/brand/maintenance.svg" width="40" height="40" alt="">
-                <h2>Maintenance</h2>
-                <p>Log maintenance work and keep a clear service history for your vehicle.</p>
+                <button class="feature-toggle" type="button" aria-expanded="false"
+                    aria-controls="maintenance" aria-label="Maintenance details" hidden></button>
+                <div class="feature-card-faces">
+                    <div class="feature-face feature-summary">
+                        <img src="../assets/brand/maintenance.svg" width="40" height="40" alt="">
+                        <h2>Maintenance</h2>
+                        <p>Log maintenance work and keep a clear service history for your vehicle.</p>
+                        <span class="feature-hint" aria-hidden="true">View details</span>
+                    </div>
+                    <div class="feature-face feature-details" id="maintenance">
+                        <h2>Maintenance</h2>
+                        <p>Log oil changes, repairs and other service work with the date, mileage and cost. Add notes or attach receipts so you can look them up at the next service.</p>
+                        <span class="feature-hint" aria-hidden="true">Back to summary</span>
+                    </div>
+                </div>
             </article>
             <article class="feature-card">
-                <img src="../assets/brand/inspection.svg" width="40" height="40" alt="">
-                <h2>Inspections & reminders</h2>
-                <p>Track inspection dates and stay on top of upcoming checks.</p>
+                <button class="feature-toggle" type="button" aria-expanded="false"
+                    aria-controls="inspections" aria-label="Inspections &amp; reminders details" hidden></button>
+                <div class="feature-card-faces">
+                    <div class="feature-face feature-summary">
+                        <img src="../assets/brand/inspection.svg" width="40" height="40" alt="">
+                        <h2>Inspections &amp; reminders</h2>
+                        <p>Track inspection dates and stay on top of upcoming checks.</p>
+                        <span class="feature-hint" aria-hidden="true">View details</span>
+                    </div>
+                    <div class="feature-face feature-details" id="inspections">
+                        <h2>Inspections &amp; reminders</h2>
+                        <p>Record each inspection attempt and its result, and keep the validity date with the vehicle. Set reminders for upcoming inspections and maintenance.</p>
+                        <span class="feature-hint" aria-hidden="true">Back to summary</span>
+                    </div>
+                </div>
             </article>
         </section>
     </main>

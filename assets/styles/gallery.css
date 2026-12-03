@@ -57,6 +57,19 @@
 
 .gallery-dialog::backdrop { background: rgb(0 0 0 / 84%); }
 
+@media (prefers-reduced-motion: no-preference) {
+    .gallery-dialog[open] { animation: preview-enter 200ms ease-out both; }
+    .gallery-dialog[open]::backdrop { animation: backdrop-enter 200ms ease-out both; }
+
+    @keyframes preview-enter {
+        from { opacity: 0; transform: scale(.98); }
+    }
+
+    @keyframes backdrop-enter {
+        from { background: transparent; }
+    }
+}
+
 .gallery-dialog img {
     display: block;
     max-width: 100%;

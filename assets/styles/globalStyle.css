@@ -143,6 +143,12 @@ a {
   .theme-switch::before { transition: none; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  body, .site-header, .theme-switch {
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+}
+
 :focus-visible { outline: 2px solid var(--nav-accent); outline-offset: 3px; }
 
 .sr-only {
